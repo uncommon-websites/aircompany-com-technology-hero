@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRCO Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom superscript styling to match the visual weight and position */
+        .hero-sup {
+            font-size: 0.4em;
+            vertical-align: top;
+            position: relative;
+            top: -0.1em;
+            margin-left: 0.1em;
+        }
+    </style>
+</head>
+<body class="bg-white m-0 p-0">
+
+    <!-- Header -->
+    <header class="w-full bg-white h-[80px] px-6 md:px-10 flex items-center relative border-b border-transparent">
+        <!-- Left Navigation -->
+        <nav class="hidden md:flex gap-8 lg:gap-10 text-[15px] font-medium text-gray-900 tracking-tight z-20">
+            <a href="#" class="hover:text-gray-600 transition-colors">Technology</a>
+            <a href="#" class="hover:text-gray-600 transition-colors">AIRMADE® SAF</a>
+            <a href="#" class="hover:text-gray-600 transition-colors">Defense</a>
+            <a href="#" class="hover:text-gray-600 transition-colors">Company</a>
+        </nav>
+
+        <!-- Mobile Menu Icon (Placeholder for responsiveness) -->
+        <div class="md:hidden z-20">
+            <button class="text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Centered Logo -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <a href="#" class="pointer-events-auto text-3xl font-black tracking-tighter uppercase text-black transform scale-x-110">AIRCO</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="relative w-full h-[calc(100vh-80px)] bg-slate-600 overflow-hidden">
+        <!-- Background Image -->
+        <!-- Using a slate/grey placeholder to simulate the industrial environment color tone -->
+        <img src="https://placehold.co/1920x1080/6b7280/6b7280" alt="Industrial Facility Background" class="absolute inset-0 w-full h-full object-cover">
+        
+        <!-- Subtle Overlay to mimic the lighting and ensure text readability -->
+        <div class="absolute inset-0 bg-black/20"></div>
+
+        <!-- Centered Text -->
+        <div class="absolute inset-0 flex items-center justify-center px-4 z-10">
+            <h1 class="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-normal tracking-wide text-center leading-tight">
+                AIRMADE<sup class="hero-sup">TM</sup> Technology
+            </h1>
+        </div>
+    </main>
+
+</body>
+</html>
