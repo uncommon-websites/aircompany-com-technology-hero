@@ -5,64 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AIRCO Hero Section</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
         }
-        /* Custom superscript styling to match the visual weight and position */
-        .hero-sup {
-            font-size: 0.4em;
-            vertical-align: top;
-            position: relative;
-            top: -0.1em;
-            margin-left: 0.1em;
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
         }
     </style>
 </head>
 <body class="bg-white m-0 p-0">
 
-    <!-- Header -->
-    <header class="w-full bg-white h-[80px] px-6 md:px-10 flex items-center relative border-b border-transparent">
-        <!-- Left Navigation -->
-        <nav class="hidden md:flex gap-8 lg:gap-10 text-[15px] font-medium text-gray-900 tracking-tight z-20">
+    <!-- Navbar -->
+    <nav class="relative w-full bg-white px-6 md:px-10 py-6 flex items-center z-50">
+        <!-- Left Navigation Links -->
+        <div class="hidden md:flex items-center space-x-8 text-[15px] font-medium text-gray-900">
             <a href="#" class="hover:text-gray-600 transition-colors">Technology</a>
             <a href="#" class="hover:text-gray-600 transition-colors">AIRMADE® SAF</a>
             <a href="#" class="hover:text-gray-600 transition-colors">Defense</a>
             <a href="#" class="hover:text-gray-600 transition-colors">Company</a>
-        </nav>
-
-        <!-- Mobile Menu Icon (Placeholder for responsiveness) -->
-        <div class="md:hidden z-20">
-            <button class="text-gray-900">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
-            </button>
         </div>
+
+        <!-- Mobile Menu Button (Visible only on small screens) -->
+        <button class="md:hidden text-gray-900 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
 
         <!-- Centered Logo -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <a href="#" class="pointer-events-auto text-3xl font-black tracking-tighter uppercase text-black transform scale-x-110">AIRCO</a>
+        <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <a href="#" class="text-3xl md:text-4xl logo-text text-black uppercase tracking-tighter">
+                AIRCO
+            </a>
         </div>
-    </header>
+    </nav>
 
     <!-- Hero Section -->
-    <main class="relative w-full h-[calc(100vh-80px)] bg-slate-600 overflow-hidden">
+    <section class="relative w-full h-[85vh] min-h-[600px] bg-gray-900 overflow-hidden">
         <!-- Background Image -->
-        <!-- Using a slate/grey placeholder to simulate the industrial environment color tone -->
-        <img src="https://placehold.co/1920x1080/6b7280/6b7280" alt="Industrial Facility Background" class="absolute inset-0 w-full h-full object-cover">
-        
-        <!-- Subtle Overlay to mimic the lighting and ensure text readability -->
+        <!-- Using a dark grey placeholder to mimic the industrial machinery contrast -->
+        <img src="https://placehold.co/1920x1080/4b5563/ffffff?text=Industrial+Machinery+Background" 
+             alt="Industrial Background" 
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-90">
+
+        <!-- Subtle Overlay to ensure text legibility matches screenshot -->
         <div class="absolute inset-0 bg-black/20"></div>
 
-        <!-- Centered Text -->
+        <!-- Centered Hero Text -->
         <div class="absolute inset-0 flex items-center justify-center px-4 z-10">
-            <h1 class="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-normal tracking-wide text-center leading-tight">
-                AIRMADE<sup class="hero-sup">TM</sup> Technology
+            <h1 class="text-white text-4xl md:text-6xl lg:text-[5.5rem] leading-tight font-normal tracking-wide text-center drop-shadow-md">
+                AIRMADE<sup class="text-lg md:text-3xl align-top top-0 relative -top-2 md:-top-4">TM</sup> Technology
             </h1>
         </div>
-    </main>
+    </section>
 
 </body>
 </html>
