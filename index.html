@@ -3,66 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIRCO Hero Section</title>
+    <title>AIRCO - AIRMADE Technology</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .logo-text {
-            font-family: 'Inter', sans-serif;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Custom font approximation for logo */
+        .font-logo {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-weight: 900;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.08em;
         }
     </style>
 </head>
-<body class="bg-white m-0 p-0">
+<body class="font-sans antialiased text-gray-900 bg-white selection:bg-gray-200">
 
-    <!-- Navbar -->
-    <nav class="relative w-full bg-white px-6 md:px-10 py-6 flex items-center z-50">
-        <!-- Left Navigation Links -->
-        <div class="hidden md:flex items-center space-x-8 text-[15px] font-medium text-gray-900">
-            <a href="#" class="hover:text-gray-600 transition-colors">Technology</a>
-            <a href="#" class="hover:text-gray-600 transition-colors">AIRMADE® SAF</a>
-            <a href="#" class="hover:text-gray-600 transition-colors">Defense</a>
-            <a href="#" class="hover:text-gray-600 transition-colors">Company</a>
-        </div>
+    <!-- Navigation -->
+    <header class="relative z-50 bg-white h-[72px] flex items-center px-6 md:px-10 animate-fade-in delay-0 border-b border-gray-100">
+        <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between relative">
+            
+            <!-- Left Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium tracking-tight text-black">
+                <a href="#" class="hover:opacity-60 transition-opacity duration-200">Technology</a>
+                <a href="#" class="hover:opacity-60 transition-opacity duration-200">AIRMADE® SAF</a>
+                <a href="#" class="hover:opacity-60 transition-opacity duration-200">Defense</a>
+                <a href="#" class="hover:opacity-60 transition-opacity duration-200">Company</a>
+            </nav>
 
-        <!-- Mobile Menu Button (Visible only on small screens) -->
-        <button class="md:hidden text-gray-900 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
-
-        <!-- Centered Logo -->
-        <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <a href="#" class="text-3xl md:text-4xl logo-text text-black uppercase tracking-tighter">
-                AIRCO
+            <!-- Center Logo -->
+            <a href="#" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center hover:opacity-80 transition-opacity duration-200">
+                <!-- Approximating the logo with text since SVG isn't provided -->
+                <span class="font-logo text-[24px] uppercase text-black">AIRCO</span>
             </a>
+
+            <!-- Right side empty to balance flex layout if needed, or mobile menu button -->
+            <div class="md:hidden flex-1"></div>
+            <div class="md:hidden">
+                <button class="p-2 -mr-2 text-gray-900">
+                    <svg xmlns="http://www.w3.org/-2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section class="relative w-full h-[85vh] min-h-[600px] bg-gray-900 overflow-hidden">
-        <!-- Background Image -->
-        <!-- Using a dark grey placeholder to mimic the industrial machinery contrast -->
-        <img src="https://placehold.co/1920x1080/4b5563/ffffff?text=Industrial+Machinery+Background" 
-             alt="Industrial Background" 
-             class="absolute inset-0 w-full h-full object-cover object-center opacity-90">
-
-        <!-- Subtle Overlay to ensure text legibility matches screenshot -->
-        <div class="absolute inset-0 bg-black/20"></div>
-
-        <!-- Centered Hero Text -->
-        <div class="absolute inset-0 flex items-center justify-center px-4 z-10">
-            <h1 class="text-white text-4xl md:text-6xl lg:text-[5.5rem] leading-tight font-normal tracking-wide text-center drop-shadow-md">
-                AIRMADE<sup class="text-lg md:text-3xl align-top top-0 relative -top-2 md:-top-4">TM</sup> Technology
-            </h1>
+    <section class="relative w-full h-[calc(100vh-72px)] min-h-[500px] max-h-[900px] overflow-hidden bg-gray-900">
+        
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0 animate-scale-in delay-0 origin-center">
+            <!-- Using same color for text and bg in placehold.co to avoid text overlapping the actual H1 -->
+            <img 
+                src="https://placehold.co/1920x1080/333333/333333" 
+                alt="AIRMADE Technology Facility" 
+                class="w-full h-full object-cover object-center"
+            />
+            <!-- Gradient overlay for text readability while preserving image brightness -->
+            <div class="absolute inset-0 bg-black/30"></div>
         </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 w-full h-full flex items-center justify-center px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <h1 class="text-white text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-normal tracking-tight leading-[1.1] text-balance animate-fade-in-up delay-100">
+                    AIRMADE™ Technology
+                </h1>
+            </div>
+        </div>
+
     </section>
 
 </body>
